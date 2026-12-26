@@ -1,49 +1,307 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>OrbitDesk Remote Work OS — Remote teams, one orbit.</title><meta name="description" content="A complete SaaS landing and product website with interactive feature bento, ROI calculator, pricing toggle and demo booking — a polished, rebrand-read"/></head><body>
-<header><div class="nav"><a class="brand" id="brand-name" href="#top">Brand</a>
-<button class="chip" id="menu" aria-label="Toggle menu">Menu</button>
-<nav id="main-nav"><a href="#catalogue-section">Explore</a><a href="#features-section">Features</a><a href="#calculator">Calculator</a><a href="#packages-section">Packages</a><a href="#faq">FAQ</a><a href="#enquiry-section">Enquire</a></nav>
-<button class="basket-btn" id="basket-open">Basket (<span id="basket-count">0</span>)</button></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><p class="kicker" id="kicker"></p><h1 id="hero-title"></h1><p class="lede" id="hero-lede"></p>
-<div class="actions"><a class="btn" href="#catalogue-section">Explore the catalogue</a><a class="btn ghost" href="#enquiry-section">Book / enquire</a></div></div></section>
-<div class="marquee" id="marquee" aria-hidden="true"></div>
-<section id="catalogue-section"><div class="wrap"><p class="kicker">Catalogue</p><h2>Explore, compare, add to basket</h2>
-<div class="toolbar" id="filters"></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search the catalogue…" aria-label="Search"/>
-<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-<div class="grid" id="catalogue"></div>
-<div class="result" id="detail-wrap" style="margin-top:26px"><div id="detail"></div></div></div></section>
-<section id="features-section"><div class="wrap"><p class="kicker">Why it works</p><h2>Built like a product, not a poster</h2><div class="grid" id="features"></div></div></section>
-<section id="calculator"><div class="wrap split"><div><p class="kicker">Interactive tool</p><h2>Time-saved ROI calculator</h2>
-<p>Move the sliders — the estimate updates instantly. Every number here is driven by the editable data file, so a buyer can retune it for their own market.</p></div>
-<div class="card"><label>Team members <input id="calc-a" type="range" min="1" max="100" value="12"/></label>
-<label style="margin-top:18px">Meetings per person / week <input id="calc-b" type="range" min="1" max="52" value="6"/></label>
-<div class="result" id="calc-out" style="margin-top:20px"></div></div></div></section>
-<section id="packages-section"><div class="wrap"><p class="kicker">Packages</p><h2>Simple, honest pricing</h2>
-<label class="toggle"><input type="checkbox" id="annual" style="width:auto"/> Annual billing (two months free)</label>
-<div class="grid" id="packages"></div></div></section>
-<section id="faq"><div class="wrap"><p class="kicker">Questions</p><h2>Everything buyers ask first</h2><div id="faqs"></div></div></section>
-<section id="enquiry-section"><div class="wrap split"><div><p class="kicker">Get started</p><h2>Book, enquire, or ask anything</h2>
-<p id="contact-line"></p><p>The form validates in the browser and produces a clear confirmation summary. Connect it to email, a CRM or a booking system when you go live.</p>
-<div class="result" id="enquiry-result">Your confirmation summary will appear here.</div></div>
-<form id="enquiry" class="card" novalidate>
-<label>Your name <input name="name" required autocomplete="name"/></label>
-<label>Email <input name="email" type="email" required autocomplete="email"/></label>
-<label>Phone <input name="phone" type="tel" autocomplete="tel"/></label>
-<label>I am interested in <select name="interest"><option>Plan</option><option>Meet</option><option>Document</option><option>Automate</option><option>General enquiry</option></select></label>
-<label>Preferred date <input name="date" type="date"/></label>
-<label>Message <textarea name="message" rows="4" placeholder="Tell us what you need…"></textarea></label>
-<button class="btn" type="submit">Send enquiry</button></form></div></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>OrbitDesk — Work, in its quiet orbit</title>
+<meta name="description" content="OrbitDesk composes planning, meetings, documents and automation into one calm workspace for remote teams."/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="OrbitDesk — Work, in its quiet orbit"/>
+<meta property="og:description" content="OrbitDesk composes planning, meetings, documents and automation into one calm workspace for remote teams."/>
+<meta name="theme-color" content="#171410"/>
+<link rel="canonical" href="https://orbitdesk.in/"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23171410%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2715%27 fill=%27none%27 stroke=%27%23e8481f%27 stroke-width=%276%27/%3E%3C/svg%3E"/>
+<meta property="og:url" content="https://orbitdesk.in/"/>
+<meta property="og:image" content="https://orbitdesk.in/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="OrbitDesk — Work, in its quiet orbit"/>
+<meta name="twitter:description" content="OrbitDesk composes planning, meetings, documents and automation into one calm workspace for remote teams."/>
+<meta name="twitter:image" content="https://orbitdesk.in/og.jpg"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="#top">OrbitDesk<sup>®</sup></a>
+  <p class="mast-note">The remote-work house<br/>Est. 2026 — Vol. 01</p>
+  <nav aria-label="Primary">
+    <a href="#rooms">Rooms</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#orbit">Orbit</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="pill" href="#book">Book a tour</a>
+</header>
+
+<main id="top" tabindex="-1">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Remote work, composed — not managed</p>
+      <h1>Work, in its<br/><em>quiet orbit.</em></h1>
+      <div class="hero-row">
+        <p class="lede">OrbitDesk gathers your plan, your calls, your documents and your busywork into four calm rooms — so a distributed team feels less like a notification feed and more like a well-run house.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#pricing">See pricing</a>
+          <a class="text-link" href="#rooms">Walk the rooms ↓</a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-stage reveal" data-tilt>
+      <div class="hero-frame"><img src="./src/assets/studio.jpg" alt="A calm remote-work studio with an arched window and a single vermilion chair" data-parallax="26"/ loading="lazy" decoding="async"></div>
+      <figcaption class="plate plate-a"><span>Now in session</span><strong>Design crit — 09:30</strong><small>Agenda, doc and decisions in one room.</small></figcaption>
+      <figcaption class="plate plate-b"><span>This week</span><strong>6 hrs returned</strong><small>Handovers and digests, automated.</small></figcaption>
+      <span class="hero-glare" aria-hidden="true"></span>
+    </figure>
+    <p class="caption">Fig. 01 — The Studio room, morning. Teams in 40+ countries keep their week here.</p>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Plan</span><i>✳</i><span>Meet</span><i>✳</i><span>Write</span><i>✳</i><span>Automate</span><i>✳</i>
+    <span>Plan</span><i>✳</i><span>Meet</span><i>✳</i><span>Write</span><i>✳</i><span>Automate</span><i>✳</i>
+  </div></div>
+
+  <section class="manifesto reveal">
+    <p class="eyebrow">The idea</p>
+    <div class="manifesto-grid">
+      <h2>Most tools shout.<br/><em>OrbitDesk sets the table.</em></h2>
+      <div>
+        <p>Remote work did not fail for lack of software. It frayed because every tool demanded attention on its own terms — five inboxes, four calendars, a doc nobody could find.</p>
+        <p>OrbitDesk is arranged like a house instead: a room for planning, a room for meeting, a room for writing, and a quiet machinery room that handles the rest. You always know where a thing lives, and what happens next.</p>
+        <dl class="stats">
+          <div><dt>38%</dt><dd>fewer planning meetings</dd></div>
+          <div><dt>6 hrs</dt><dd>returned per person, weekly</dd></div>
+          <div><dt>40+</dt><dd>countries, one rhythm</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms reveal" id="rooms">
+    <div class="section-head"><p class="eyebrow">Index of rooms</p><h2>Four rooms.<br/><em>One address.</em></h2></div>
+    <div class="room-layout">
+      <div class="room-index" id="room-index" role="tablist" aria-label="Rooms"></div>
+      <article class="room-detail" id="room-detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="gallery reveal" id="gallery">
+    <div class="section-head"><p class="eyebrow">The house, in three dimensions</p><h2>Turn it over.</h2></div>
+    <div class="ring-stage" data-ring tabindex="0" role="group" aria-label="Draggable 3D gallery. Use left and right arrow keys to rotate.">
+      <div class="ring-wheel">
+        <figure class="ring-panel"><img src="./src/assets/gallery-studio.jpg" alt="A contemporary workspace with a black desk and greenery"/ loading="lazy" decoding="async"><figcaption>01 — Studio</figcaption></figure>
+        <figure class="ring-panel"><img src="./src/assets/desk.jpg" alt="A desk with sketches, coffee and a vermilion notebook"/ loading="lazy" decoding="async"><figcaption>02 — The desk</figcaption></figure>
+        <figure class="ring-panel panel-text"><span>Meet</span><p>Calls that end<br/>with a decision.</p></figure>
+        <figure class="ring-panel"><img src="./src/assets/arch.jpg" alt="Arched window looking over trees and water"/ loading="lazy" decoding="async"><figcaption>03 — The arch</figcaption></figure>
+        <figure class="ring-panel panel-text alt"><span>Write</span><p>Documents that<br/>stay in orbit.</p></figure>
+        <figure class="ring-panel panel-text"><span>Automate</span><p>The busywork,<br/>quietly handled.</p></figure>
+      </div>
+    </div>
+    <div class="ring-controls">
+      <button type="button" data-ring-dir="1" aria-label="Rotate gallery left">←</button>
+      <span>Drag to rotate</span>
+      <button type="button" data-ring-dir="-1" aria-label="Rotate gallery right">→</button>
+    </div>
+  </section>
+
+  <section class="desk-note reveal">
+    <figure><img src="./src/assets/desk-detail.jpg" alt="A tidy desk with laptop, lamp and headphones in evening light" data-parallax="34"/ loading="lazy" decoding="async"></figure>
+    <blockquote>
+      <p>“We cancelled three subscriptions in the first month. OrbitDesk is the first tool our team describes as <em>calm</em>.”</p>
+      <cite>— Head of Operations, 120-person product studio</cite>
+    </blockquote>
+  </section>
+
+  
+  <section class="sys-diagram reveal" aria-label="The week, in one view">
+    <p class="sys-eyebrow">The week, in one view</p>
+    <h2 class="sys-title">Plan, meet, write —<br/><em>then let it run.</em></h2>
+    <div class="sys-track"><article class="sys-node"><span>01</span><h3>Plan</h3><p>The week composed on one calm board.</p></article><article class="sys-node"><span>02</span><h3>Meet</h3><p>Calls that end in decisions, not threads.</p></article><article class="sys-node"><span>03</span><h3>Write</h3><p>Documents that stay in orbit, findable.</p></article><article class="sys-node"><span>04</span><h3>Automate</h3><p>Busywork handled quietly in the background.</p></article></div>
+  </section>
+  <section class="pricing reveal" id="pricing">
+    <div class="section-head"><p class="eyebrow">Pricing</p><h2>Honest rent,<br/><em>per seat.</em></h2></div>
+    <div class="pricing-tools">
+      <div class="segmented" role="group" aria-label="Billing period">
+        <button type="button" id="bill-monthly" class="on" aria-pressed="true">Monthly</button>
+        <button type="button" id="bill-annual" aria-pressed="false">Annual <small>−20%</small></button>
+      </div>
+      <label class="seats">Team size <strong><span id="seats-out">12</span> seats</strong>
+        <input id="seats" type="range" min="1" max="100" value="12" aria-label="Team size in seats"/>
+      </label>
+    </div>
+    <div class="plan-columns" id="plan-columns"></div>
+    <p class="pricing-summary" id="pricing-summary" aria-live="polite">Drag the team-size slider — pricing updates live, per seat, no hidden fees.</p>
+  </section>
+
+  <section class="orbit reveal" id="orbit">
+    <div class="section-head">
+      <p class="eyebrow">Build your orbit</p>
+      <h2>One team.<br/><em>Every longitude, composed.</em></h2>
+      <p class="lede orbit-lede">Choose the cities your team wakes up in, the rhythm you keep and the rituals you trust. OrbitDesk finds the honest overlap between those places and composes a week that follows the sun instead of fighting it.</p>
+    </div>
+    <div class="orbit-layout">
+      <div class="orbit-controls">
+        <h3 class="orbit-step"><span>01</span> The hubs</h3>
+        <div class="orbit-hubs" id="orbit-hubs"></div>
+        <p class="orbit-note" id="orbit-note" aria-live="polite">Working days are read as nine to five, local time, on standard-time offsets.</p>
+        <h3 class="orbit-step"><span>02</span> The rhythm</h3>
+        <div class="segmented orbit-segmented" id="orbit-rhythms" role="group" aria-label="Working rhythm"></div>
+        <label class="orbit-want">Live overlap you want <strong id="orbit-want-out">2 hrs of live overlap a day</strong>
+          <input id="orbit-want" type="range" min="0" max="6" step="0.5" value="2" aria-label="Desired live overlap in hours per day"/>
+        </label>
+        <h3 class="orbit-step"><span>03</span> The rituals</h3>
+        <div class="orbit-rituals" id="orbit-rituals"></div>
+      </div>
+      <div class="orbit-output">
+        <figure class="orbit-photo">
+          <img id="orbit-photo" src="./src/assets/panel-write.jpg" alt="A laptop, an open notebook and a globe on a white shelf"/ loading="lazy" decoding="async">
+          <figcaption id="orbit-photo-cap">Fig. 02 — Bengaluru, UTC+5:30. The writing room.</figcaption>
+        </figure>
+        <div class="orbit-timeline" id="orbit-timeline" aria-live="polite"></div>
+        <dl class="orbit-stats" id="orbit-stats"></dl>
+        <p class="orbit-verdict" id="orbit-verdict" aria-live="polite"></p>
+        <h3 class="orbit-plan-title">The composed week</h3>
+        <ol class="orbit-plan" id="orbit-plan"></ol>
+        <div class="orbit-actions">
+          <button type="button" class="btn orbit-send" id="orbit-send">Bring this orbit to my tour</button>
+          <button type="button" class="orbit-reset" id="orbit-reset">Reset the orbit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book reveal" id="book">
+    <div>
+      <p class="eyebrow">Private tour</p>
+      <h2>See the house<br/><em>before you move in.</em></h2>
+      <p class="lede">A 30-minute walkthrough with a human, mapped to how your team actually works. No deck, no pressure.</p>
+      <p class="book-result" id="book-result" aria-live="polite">Your tour summary will appear here.</p>
+    </div>
+    <form id="book-form" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+      <label>Your name <input name="name" required autocomplete="name"/></label>
+      <label>Work email <input name="email" type="email" required autocomplete="email"/></label>
+      <label>Plan of interest
+        <select name="plan" id="book-plan"><option>Studio</option><option selected>House</option><option>Estate</option><option>Not sure yet</option></select>
+      </label>
+      <label>Preferred date <input name="date" type="date" required/></label>
+      <label>Tell us what to prepare <textarea name="message" rows="3"></textarea></label>
+      <button class="btn" type="submit">Request my tour</button>
+      <p class="form-note" id="book-error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="faq reveal" id="faq">
+    <div class="section-head"><p class="eyebrow">Questions</p><h2>Before you ask.</h2></div>
+    <details><summary>Migration timeline</summary><p>Most teams import boards and documents in an afternoon. Our team maps your existing tools to the four rooms with you, free on House and Estate plans.</p></details>
+    <details><summary>Replacing your chat tool</summary><p>It can. Conversation lives inside the room it belongs to, so decisions stay attached to work. Many teams keep chat for the social layer and move everything consequential into OrbitDesk.</p></details>
+    <details><summary>Your data, protected</summary><p>Your data is encrypted in transit and at rest, exportable in open formats at any time, and never used to train models. Estate plans add SSO, audit logs and a signed DPA.</p></details>
+    <details><summary>Starting small</summary><p>Yes — Studio is built for that. Upgrade in place when you outgrow it; your rooms, history and automations come with you.</p></details>
+  </section>
 </main>
-<footer><div class="wrap"><h2>OrbitDesk Remote Work OS</h2><p>An original, rebrand-ready website. Change the name, prices and details in one data file and make it yours.</p>
-<p><a href="#catalogue-section">Catalogue</a> · <a href="#packages-section">Packages</a> · <a href="#enquiry-section">Enquire</a></p>
-<p><small>Demonstration brand created for portfolio purposes. No real orders are processed.</small></p></div></footer>
-<div class="drawer" id="drawer" role="dialog" aria-label="Basket"><div class="drawer-panel">
-<button class="chip" id="basket-close">Close ✕</button><h2>Your basket</h2><div id="basket-items"></div>
-<div class="result" id="basket-total" style="margin:20px 0"></div>
-<form id="checkout"><label>Name <input required autocomplete="name"/></label>
-<label>Email <input type="email" required autocomplete="email"/></label>
-<button class="btn" type="submit">Create order summary</button></form></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="/src/main.ts"></script></body></html>
+
+<footer>
+  <p class="foot-mark">OrbitDesk<sup>®</sup></p>
+  <div class="foot-row">
+    <p><a href="mailto:hello@orbitdesk.in">hello@orbitdesk.in</a><br/>Lisbon · Remote-first</p>
+    <nav><a href="#rooms">Rooms</a><a href="#pricing">Pricing</a><a href="#orbit">Build your orbit</a><a href="#book">Book a tour</a></nav>
+    <p><small>Planning, meetings, documents and automation — in one calm house.<br/>© 2026 OrbitDesk. All rights reserved.</small></p>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+<noscript><p style="padding:1rem;text-align:center">This experience needs JavaScript for booking, galleries and live pricing. Please enable JavaScript, or contact us by email and we will help directly.</p></noscript>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
